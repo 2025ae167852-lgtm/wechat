@@ -1,0 +1,27 @@
+# Replit Configuration for Bot Factory Platform
+run = "bash start.sh"
+language = "nodejs"
+entrypoint = "backend/server.js"
+
+[env]
+PORT = "5000"
+NODE_ENV = "development"
+HOST = "0.0.0.0"
+
+[packages]
+nodejs = "18.x"
+python3 = "3.10"
+postgresql = "14.x"
+redis = "7.x"
+mongodb-org = "6.x"
+
+[deployment]
+run = ["npm", "start"]
+deploymentTarget = "cloudrun"
+
+[features]
+secure-fs = true
+discord-rich-presence = false
+
+[unitTest]
+enabled = false

@@ -1,0 +1,33 @@
+{
+  "name": "bot-factory-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Multi-platform bot builder for WhatsApp, SMS, Telegram & Facebook",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "concurrently \"yarn workspace backend run server\" \"yarn workspace frontend start\"",
+    "server": "yarn workspace backend run dev",
+    "client": "yarn workspace frontend start",
+    "build": "yarn workspace frontend build",
+    "install-all": "yarn install",
+    "db:reset": "node scripts/reset-db.js",
+    "db:seed": "node scripts/seed-database.js"
+  },
+  "keywords": [
+    "chatbot",
+    "whatsapp",
+    "sms",
+    "telegram",
+    "kenya"
+  ],
+  "author": "BotFactory Kenya",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "packageManager": "yarn@4.12.0"
+}

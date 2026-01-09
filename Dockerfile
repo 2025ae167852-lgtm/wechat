@@ -7,7 +7,7 @@ RUN corepack enable && yarn set version 4.12.0
 COPY package.json yarn.lock .yarnrc.yml .yarn/ ./
 RUN mkdir -p .yarn/releases
 COPY .yarn/releases/yarn-4.12.0.cjs ./.yarn/releases/yarn-4.12.0.cjs
-RUN yarn install --immutable --production=false
+RUN yarn install --immutable
 COPY frontend ./frontend
 RUN cd frontend && yarn build
 
@@ -18,7 +18,7 @@ RUN corepack enable && yarn set version 4.12.0
 COPY package.json yarn.lock .yarnrc.yml .yarn/ ./
 RUN mkdir -p .yarn/releases
 COPY .yarn/releases/yarn-4.12.0.cjs ./.yarn/releases/yarn-4.12.0.cjs
-RUN yarn install --immutable --production=false
+RUN yarn install --immutable
 COPY backend ./backend
 COPY --from=frontend-build /app/frontend/build ./backend/public
 

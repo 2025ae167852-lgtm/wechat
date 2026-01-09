@@ -1,7 +1,7 @@
 # Use official Node.js image
 
 # Stage 1: Build frontend
-FROM node:22.21.1-slim AS frontend-build
+FROM node:18-slim AS frontend-build
 WORKDIR /app
 RUN corepack enable && yarn set version 4.12.0
 COPY package.json yarn.lock .yarnrc.yml .yarn/ ./
@@ -12,7 +12,7 @@ COPY frontend ./frontend
 RUN cd frontend && yarn build
 
 # Stage 2: Build backend and serve frontend
-FROM node:22.21.1-slim
+FROM node:18-slim
 WORKDIR /app
 RUN corepack enable && yarn set version 4.12.0
 COPY package.json yarn.lock .yarnrc.yml .yarn/ ./

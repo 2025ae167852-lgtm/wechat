@@ -93,8 +93,8 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Toaster position="top-right" />
-      <AuthProvider value={{ user, isAuthenticated, handleLogin, handleLogout }}>
-        <SocketProvider value={socket}>
+      <AuthProvider>
+        <SocketProvider>
           <Router>
             <Routes>
               <Route path="/login" element={
